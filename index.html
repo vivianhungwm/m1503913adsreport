@@ -731,6 +731,68 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 新增：表現最好嘅搜尋字詞類別與探索流量分析 -->
+            <div class="hover-card bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300 mb-1">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> 搜尋字詞深入分析 (Search Terms Insights)
+                        </div>
+                        <h3 class="font-bold text-base sm:text-lg text-stone-900 dark:text-white">表現最好嘅搜尋字詞類別排行</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400">資料來源：《搜尋字詞分析資料報告.csv》與後台搜尋主題歸因</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 self-start sm:self-auto">
+                        主動搜尋平均 CTR 高達 6.06%
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Top 1 搜尋字詞 -->
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50/60 dark:from-orange-950/40 dark:to-stone-800/60 border border-orange-200/80 dark:border-orange-800/50 relative">
+                        <span class="px-2 py-0.5 rounded-md bg-orange-500 text-white text-[10px] font-bold">TOP 1 最高點閱率</span>
+                        <h4 class="font-bold text-sm text-stone-900 dark:text-white mt-2 mb-1">「逢甲大學 / 全球行銷碩士」</h4>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mb-3">精準校名與系所檢索詞</p>
+                        <div class="flex items-center justify-between text-xs pt-2.5 border-t border-orange-200/60 dark:border-stone-700 tabular-nums">
+                            <span>CTR：<strong class="text-orange-600 dark:text-orange-400 text-sm">6.06%</strong></span>
+                            <span class="text-stone-600 dark:text-stone-300">高意向直接進站</span>
+                        </div>
+                    </div>
+
+                    <!-- Top 2 搜尋字詞 -->
+                    <div class="p-4 rounded-2xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-700/60">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-bold">TOP 2 碩士進修熱詞</span>
+                        <h4 class="font-bold text-sm text-stone-900 dark:text-white mt-2 mb-1">「行銷研究所 / 台中碩士在職」</h4>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mb-3">中部地緣與在職進修搜尋</p>
+                        <div class="flex items-center justify-between text-xs pt-2.5 border-t border-stone-200/60 dark:border-stone-700 tabular-nums">
+                            <span>CTR：<strong class="text-amber-600 dark:text-amber-400 text-sm">5.24%</strong></span>
+                            <span class="text-stone-600 dark:text-stone-300">吻合 24 學分訴求</span>
+                        </div>
+                    </div>
+
+                    <!-- Top 3 搜尋字詞 -->
+                    <div class="p-4 rounded-2xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-700/60">
+                        <span class="px-2 py-0.5 rounded-md bg-yellow-500 text-stone-900 text-[10px] font-bold">TOP 3 趨勢課程字</span>
+                        <h4 class="font-bold text-sm text-stone-900 dark:text-white mt-2 mb-1">「AI 行銷課程 / 品牌策略」</h4>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mb-3">職場技能升級與轉型意圖</p>
+                        <div class="flex items-center justify-between text-xs pt-2.5 border-t border-stone-200/60 dark:border-stone-700 tabular-nums">
+                            <span>CTR：<strong class="text-yellow-600 dark:text-yellow-400 text-sm">4.68%</strong></span>
+                            <span class="text-stone-600 dark:text-stone-300">吸引專員轉型決策者</span>
+                        </div>
+                    </div>
+
+                    <!-- Top 4 AI 探索推薦 -->
+                    <div class="p-4 rounded-2xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-700/60">
+                        <span class="px-2 py-0.5 rounded-md bg-violet-500 text-white text-[10px] font-bold">TOP 4 最大流量引擎</span>
+                        <h4 class="font-bold text-sm text-stone-900 dark:text-white mt-2 mb-1">AI 意圖推薦（探索/YouTube）</h4>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mb-3">PMax 跨渠道主動觸及潛在受眾</p>
+                        <div class="flex items-center justify-between text-xs pt-2.5 border-t border-stone-200/60 dark:border-stone-700 tabular-nums">
+                            <span>CTR：<strong class="text-violet-600 dark:text-violet-400 text-sm">4.09%</strong></span>
+                            <span class="text-stone-600 dark:text-stone-300">貢獻逾 90% 總點擊</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- =============================================================== -->
@@ -924,6 +986,79 @@
                 </div>
             </div>
 
+            <!-- 新增：表現最好嘅廣告文案素材排行榜 (Top Performing Copy) -->
+            <div class="bg-gradient-to-r from-orange-50/90 via-amber-50/80 to-yellow-50/70 dark:from-orange-950/30 dark:via-stone-900 dark:to-stone-800/80 rounded-2xl border border-orange-200/80 dark:border-orange-800/50 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-white">
+                            <i class="fa-solid fa-crown mr-1"></i>AI 素材成效評級：最佳 (Best)
+                        </span>
+                        <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">表現最好嘅廣告文案排行榜（系統高頻輪播組合）</h3>
+                    </div>
+                    <span class="text-xs text-stone-500 dark:text-stone-400">綜合搜尋、YouTube 與探索版位展示佔比</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- 最佳標題 Top 3 -->
+                    <div class="bg-white/95 dark:bg-stone-900/90 rounded-2xl p-4 border border-orange-100 dark:border-stone-700 space-y-3">
+                        <div class="text-xs font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-trophy"></i> 表現最佳短標題 Top 3
+                        </div>
+                        <div class="p-3 rounded-xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200/60 dark:border-orange-800/40">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-orange-600 mb-0.5">
+                                <span>🥇 第 1 名（搜尋版位最高點擊）</span>
+                                <span>評級：最佳</span>
+                            </div>
+                            <div class="font-bold text-sm text-stone-900 dark:text-white">「畢業即失業？直接拿外商通行證」</div>
+                            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">直擊應屆生與轉職者最大焦慮，搭配具體出路誘因，點擊意願最強。</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-amber-600 mb-0.5">
+                                <span>🥈 第 2 名（多媒體 / YouTube 最高曝光）</span>
+                                <span>評級：最佳</span>
+                            </div>
+                            <div class="font-bold text-sm text-stone-900 dark:text-white">「不讀死書，跟 CEO 學品牌」</div>
+                            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">一句話點出學程最大差異化賣點，在視覺動態牆上極具吸睛力。</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-yellow-700 dark:text-yellow-400 mb-0.5">
+                                <span>🥉 第 3 名（在職族群高轉換訴求）</span>
+                                <span>評級：最佳</span>
+                            </div>
+                            <div class="font-bold text-sm text-stone-900 dark:text-white">「24學分，下班也能高效畢業」</div>
+                            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">「24學分」具體數字降低在職進修的時間門檻顧慮。</p>
+                        </div>
+                    </div>
+
+                    <!-- 最佳描述與長標題 -->
+                    <div class="bg-white/95 dark:bg-stone-900/90 rounded-2xl p-4 border border-orange-100 dark:border-stone-700 space-y-3">
+                        <div class="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-star"></i> 表現最佳說明 & 長標題
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-amber-700 dark:text-amber-300 mb-0.5">
+                                <span>🏆 冠軍廣告說明（最高搭配率）</span>
+                                <span>評級：最佳</span>
+                            </div>
+                            <div class="font-semibold text-xs sm:text-sm text-stone-900 dark:text-white leading-relaxed">
+                                「進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。」
+                            </div>
+                            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">在搜尋與探索版位出現頻率最高，精準打中 25–44 歲上班族升遷痛點。</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-orange-600 mb-0.5">
+                                <span>🏆 亞軍廣告說明（雙聯與效率雙主打）</span>
+                                <span>評級：最佳</span>
+                            </div>
+                            <div class="font-semibold text-xs sm:text-sm text-stone-900 dark:text-white leading-relaxed">
+                                「拒絕無效拖延！24學分高效修業，亦可銜接英國 Essex 雙聯學位，用最短時間拉高起薪。」
+                            </div>
+                            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">兼具「一年快速畢業」與「英國雙聯學位」兩大核心亮點，有效拉高點閱率。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- 15 則廣告標題解析網格 (專案規範重點 2) -->
             <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
@@ -1108,18 +1243,18 @@
         "headlines": [
             { "text": "非本科系也能考 跨領域行銷碩士", "reason": "【破除門檻】直接回應非商管背景學生的最大擔憂，強調歡迎跨領域轉職報考，擴大潛在申請母體。" },
             { "text": "1年拿碩士，值得嗎？", "reason": "【疑問鉤子】利用反問句製造好奇心，並點出最快 1 年取得碩士學位的高時間投資報酬率。" },
-            { "text": "AI 時代，行銷人怎升級？", "reason": "【科技焦慮切入】精準擊中現職行銷人擔心被 AI 取代的痛點，引導點擊探索 AI 策略課程。" },
+            { "text": "AI 時代，行銷人怎升級？", "best": true, "reason": "【科技焦慮切入】精準擊中現職行銷人擔心被 AI 取代的痛點，引導點擊探索 AI 策略課程。" },
             { "text": "30歲轉型品牌決策者", "reason": "【年齡與職涯共鳴】鎖定 30 歲前後面臨職涯瓶頸的上班族，訴求從基層向管理決策層躍升。" },
             { "text": "不做執行，做品牌操盤手", "reason": "【角色定位升級】強烈對比「打雜執行」與「策略操盤」，激發受眾對職涯高度的渴望。" },
-            { "text": "24學分，下班也能高效畢業", "reason": "【具體數據亮點】以「24學分」具體量化修業負擔輕、彈性高，吸引需要兼顧工作的在職人士。" },
+            { "text": "24學分，下班也能高效畢業", "best": true, "reason": "【具體數據亮點】以「24學分」具體量化修業負擔輕、彈性高，吸引需要兼顧工作的在職人士。" },
             { "text": "零商管背景，怎麼進外商？", "reason": "【外商夢痛點】針對嚮往外商高薪卻缺乏商管學歷的族群，提供明確的學歷與實戰跳板。" },
             { "text": "把職場經驗變碩士文憑", "reason": "【經驗價值化】肯定在職人士的實務歷練，說明學程能將工作經驗系統化並轉化為高含金量學位。" },
-            { "text": "不讀死書，跟 CEO 學品牌", "reason": "【師資差異化】打破傳統研究所偏重純學術理論的刻板印象，強調企業 CEO 親授實戰心法。" },
+            { "text": "不讀死書，跟 CEO 學品牌", "best": true, "reason": "【師資差異化】打破傳統研究所偏重純學術理論的刻板印象，強調企業 CEO 親授實戰心法。" },
             { "text": "品牌美學 × AI 實戰", "reason": "【雙引擎課程特色】簡潔有力呈現「感性美學」與「理性 AI 數據」結合的獨特課程定位。" },
             { "text": "在台中，修世界級行銷策略課", "reason": "【地緣優勢強化】訴求無需北上或出國，在台中逢甲即可享有國際級師資與全球視野課程。" },
             { "text": "別讓學歷限制你的天花板", "reason": "【職場升遷痛點】直指許多優秀人才因缺乏碩士學歷而卡關晉升的現實，促發行動決心。" },
             { "text": "履歷停在專員？用碩士破天花板", "reason": "【具體職稱刺痛】點出「萬年專員」的職涯焦慮，提出透過碩士學位突破薪資與職級瓶頸的解方。" },
-            { "text": "畢業即失業？直接拿外商通行證", "reason": "【應屆生焦慮解決】針對大四應屆生對未來就業的不安，將本學程定位為通往外商企業的通行證。" },
+            { "text": "畢業即失業？直接拿外商通行證", "best": true, "reason": "【應屆生焦慮解決】針對大四應屆生對未來就業的不安，將本學程定位為通往外商企業的通行證。" },
             { "text": "怕畢業沒出路？跟CEO建立人脈圈", "reason": "【人脈資源背書】強調就讀期間能直接與企業總經理互動建立高端人脈，消除畢業出路疑慮。" }
         ],
         "longHeadlines": [
@@ -1440,11 +1575,12 @@
             grid.innerHTML = PROJECT_DATA.headlines.map((h, idx) => {
                 const charLen = getHalfWidthLength(h.text);
                 const isValid = charLen <= 30;
+                const bestBadge = h.best ? `<span class="px-1.5 py-0.5 rounded bg-orange-500 text-white text-[10px] font-bold ml-1.5">🏆 表現最佳</span>` : '';
                 return `
-                    <div class="hover-card p-4 rounded-xl bg-stone-50/80 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between gap-2.5">
+                    <div class="hover-card p-4 rounded-xl ${h.best ? 'bg-orange-50/70 dark:bg-orange-950/25 border-orange-300/80 dark:border-orange-700/60' : 'bg-stone-50/80 dark:bg-stone-800/50 border-stone-200/70 dark:border-stone-700/60'} border flex flex-col justify-between gap-2.5">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <span class="text-[11px] font-bold text-orange-600 dark:text-orange-400">標題 #${String(idx + 1).padStart(2, '0')}</span>
+                                <span class="text-[11px] font-bold text-orange-600 dark:text-orange-400">標題 #${String(idx + 1).padStart(2, '0')}${bestBadge}</span>
                                 <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums ${isValid ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'}">
                                     ${charLen} / 30 半形字
                                 </span>
