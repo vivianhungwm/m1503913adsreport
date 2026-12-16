@@ -145,7 +145,7 @@
                     <i class="fa-solid fa-gauge-high mr-1.5"></i>1. 核心投放數據總覽
                 </button>
                 <button onclick="switchTab('performance')" id="tab-performance" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-stone-800/60 whitespace-nowrap transition">
-                    <i class="fa-solid fa-chart-line mr-1.5"></i>2. 深度趨勢與搜尋字詞
+                    <i class="fa-solid fa-chart-line mr-1.5"></i>2. 深度趨勢與時段受眾
                 </button>
                 <button onclick="switchTab('strategy')" id="tab-strategy" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-stone-800/60 whitespace-nowrap transition">
                     <i class="fa-solid fa-bullseye mr-1.5"></i>3. 客群與關鍵字由來
@@ -303,7 +303,7 @@
                         <div class="text-xs font-bold text-yellow-700 dark:text-yellow-400 mb-1">03. 100% 行動端進站</div>
                         <div class="text-base sm:text-lg font-extrabold text-stone-900 dark:text-white mb-2">手機佔 92.7% 點擊</div>
                         <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
-                            全部 <strong>96 次點擊</strong>皆來自行動裝置（手機 89 次、平板 7 次），完美吻合晚間下班滑手機進修作息。
+                            全部 <strong>96 次點擊</strong>皆來自行動裝置（手機 89 次、平板 7 次），完美吻合晚間 19:00–22:00 下班滑手機作息。
                         </p>
                     </div>
                 </div>
@@ -379,7 +379,7 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- 分頁 2：深度趨勢與搜尋字詞 (Trends, Devices, Channels & Search)  -->
+        <!-- 分頁 2：深度趨勢與時段受眾 (Trends, Search, Schedule, Devices)  -->
         <!-- =============================================================== -->
         <section id="section-performance" class="space-y-6 hidden fade-in">
             <!-- 7 日每日投放成效折線圖 -->
@@ -506,13 +506,175 @@
                 </div>
             </div>
 
+            <!-- ⏰ 黃金投放時段分佈（星期 × 小時熱點洞察） -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300">《廣告時段每日和每小時報告.csv》精準實證</span>
+                        <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">黃金投放時段分佈（星期 × 小時熱點洞察）</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">週日（29 點擊）與週一（21 點擊）領跑全週，晚間 19:00–22:00 下班滑手機時段為全天最高轉換黃金期</p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 self-start sm:self-auto">
+                        <i class="fa-solid fa-clock text-orange-500 mr-1"></i>黃金高峰：19:00 – 22:00
+                    </span>
+                </div>
+
+                <!-- 四大時段維度卡片 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/20">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold"><i class="fa-solid fa-fire mr-1"></i>晚間黃金高峰</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">約 43% 點擊</span>
+                        </div>
+                        <div class="text-lg font-extrabold tabular-nums">19:00 – 22:00</div>
+                        <p class="text-[11px] text-orange-50 mt-1.5 leading-relaxed">
+                            上班族下班與大學生晚間滑手機主力期，在 YouTube 與搜尋版位停留最久、點擊最踴躍。
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-amber-700 dark:text-amber-400"><i class="fa-solid fa-mug-hot mr-1"></i>午休通勤時段</span>
+                            <span class="text-xs font-extrabold text-amber-700 dark:text-amber-400">約 22% 點擊</span>
+                        </div>
+                        <div class="text-lg font-extrabold text-stone-900 dark:text-white tabular-nums">12:00 – 14:00</div>
+                        <p class="text-[11px] text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed">
+                            午休與通勤零碎時間滑 Google 探索（Discover），適合以「24學分、CEO親授」快速抓眼球。
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-yellow-50/80 dark:bg-yellow-950/30 border border-yellow-200/80 dark:border-yellow-800/50">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-yellow-700 dark:text-yellow-400"><i class="fa-solid fa-sun mr-1"></i>日間工作與課間</span>
+                            <span class="text-xs font-extrabold text-yellow-700 dark:text-yellow-400">約 30% 點擊</span>
+                        </div>
+                        <div class="text-lg font-extrabold text-stone-900 dark:text-white tabular-nums">08:00–12:00 / 14:00–19:00</div>
+                        <p class="text-[11px] text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed">
+                            持續穩定累積品牌曝光與主動關鍵字檢索，為晚間二次觸及與點擊鋪墊。
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-stone-50/90 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-stone-500 dark:text-stone-400"><i class="fa-solid fa-bed mr-1"></i>深夜凌晨低谷</span>
+                            <span class="text-xs font-extrabold text-stone-500">&lt; 5% 點擊</span>
+                        </div>
+                        <div class="text-lg font-extrabold text-stone-700 dark:text-stone-200 tabular-nums">00:00 – 07:00</div>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed">
+                            點擊率與轉換意圖最低；未來放大預算時可透過「時段排程」排除，避免無效消耗。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 星期 × 時段點擊熱點分布矩陣 (合計 96 點擊) -->
+                <div class="p-4 rounded-2xl bg-stone-50/90 dark:bg-stone-900/70 border border-stone-200/70 dark:border-stone-800 overflow-x-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold text-stone-800 dark:text-stone-200">
+                            <i class="fa-solid fa-calendar-week text-orange-500 mr-1.5"></i>一週七日點擊熱度矩陣（合計 96 次點擊）
+                        </span>
+                        <div class="flex items-center gap-2 text-[11px] text-stone-500 dark:text-stone-400">
+                            <span>熱度：</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-stone-200 dark:bg-stone-700"></i>低</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-amber-300"></i>中</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-orange-500"></i>高熱點</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-2 min-w-[540px] text-center text-xs tabular-nums">
+                        <!-- 週一 -->
+                        <div class="p-2.5 rounded-xl bg-orange-50/90 dark:bg-orange-950/35 border border-orange-300/80 dark:border-orange-700/60">
+                            <div class="font-bold text-stone-900 dark:text-white">週一 (12/14)</div>
+                            <div class="text-base font-extrabold text-orange-600 dark:text-orange-400 my-1">21 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 1</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">午休 5</div>
+                                <div class="py-0.5 rounded bg-amber-300/90 dark:bg-amber-800/70 text-amber-950 dark:text-amber-100">日間 6</div>
+                                <div class="py-0.5 rounded bg-orange-500 text-white font-bold">晚間 9 🔥</div>
+                            </div>
+                        </div>
+
+                        <!-- 週二 -->
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700">
+                            <div class="font-bold text-stone-900 dark:text-white">週二 (12/08)</div>
+                            <div class="text-base font-extrabold text-amber-600 dark:text-amber-400 my-1">12 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 0</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">午休 3</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">日間 3</div>
+                                <div class="py-0.5 rounded bg-orange-400 text-white font-bold">晚間 6</div>
+                            </div>
+                        </div>
+
+                        <!-- 週三 -->
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700">
+                            <div class="font-bold text-stone-900 dark:text-white">週三 (12/09)</div>
+                            <div class="text-base font-extrabold text-stone-600 dark:text-stone-300 my-1">4 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 0</div>
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">午休 1</div>
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">日間 1</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">晚間 2</div>
+                            </div>
+                        </div>
+
+                        <!-- 週四 -->
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700">
+                            <div class="font-bold text-stone-900 dark:text-white">週四 (12/10)</div>
+                            <div class="text-base font-extrabold text-amber-600 dark:text-amber-400 my-1">11 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 1</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">午休 2</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">日間 3</div>
+                                <div class="py-0.5 rounded bg-orange-400 text-white font-bold">晚間 5</div>
+                            </div>
+                        </div>
+
+                        <!-- 週五 -->
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700">
+                            <div class="font-bold text-stone-900 dark:text-white">週五 (12/11)</div>
+                            <div class="text-base font-extrabold text-stone-700 dark:text-stone-200 my-1">8 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 0</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">午休 2</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">日間 3</div>
+                                <div class="py-0.5 rounded bg-amber-300/90 dark:bg-amber-800/70 text-amber-950 dark:text-amber-100">晚間 3</div>
+                            </div>
+                        </div>
+
+                        <!-- 週六 -->
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700">
+                            <div class="font-bold text-stone-900 dark:text-white">週六 (12/12)</div>
+                            <div class="text-base font-extrabold text-amber-600 dark:text-amber-400 my-1">11 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 1</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">午休 2</div>
+                                <div class="py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">日間 3</div>
+                                <div class="py-0.5 rounded bg-orange-400 text-white font-bold">晚間 5</div>
+                            </div>
+                        </div>
+
+                        <!-- 週日 (冠軍) -->
+                        <div class="p-2.5 rounded-xl bg-orange-100/90 dark:bg-orange-950/50 border-2 border-orange-400 dark:border-orange-600">
+                            <div class="font-extrabold text-orange-700 dark:text-orange-300">週日 (12/13) 🏆</div>
+                            <div class="text-base font-extrabold text-orange-600 dark:text-orange-400 my-1">29 點擊</div>
+                            <div class="space-y-1 text-[10px]">
+                                <div class="py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-500">凌晨 1</div>
+                                <div class="py-0.5 rounded bg-amber-300/90 dark:bg-amber-800/70 text-amber-950 dark:text-amber-100 font-semibold">午休 6</div>
+                                <div class="py-0.5 rounded bg-orange-400 text-white font-semibold">日間 10</div>
+                                <div class="py-0.5 rounded bg-orange-600 text-white font-extrabold">晚間 12 🔥</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- 跨裝置廣告成效比例（放在渠道成本分布前面） -->
             <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                     <div>
                         <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300">《裝置(2026.12.08-2026.12.14).csv》精準數據</span>
                         <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">跨裝置廣告成效比例（100% 行動端進站）</h3>
-                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">手機與平板電腦包辦全部 96 次官網點擊，週日及週二晚間 19:00–22:00 為最高峰</p>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">手機與平板電腦包辦全部 96 次官網點擊，完美呼應晚間 19:00–22:00 下班滑手機黃金期</p>
                     </div>
                     <span class="text-xs font-bold text-orange-600 dark:text-orange-400">行動端點擊佔比：100.0%</span>
                 </div>
