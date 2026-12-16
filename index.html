@@ -55,7 +55,7 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* 活潑暖陽與檸檬金漸層背景（零藍、零薄荷綠） */
+        /* 活潑暖陽與檸檬金漸層背景 */
         .bg-executive-canvas {
             background-color: #FFFDF8;
             background-image: 
@@ -615,6 +615,37 @@
                         <div class="text-lg font-extrabold text-stone-900 dark:text-white">NT$ 0.00</div>
                         <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">零花費獲得高意向品牌搜尋曝光</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- 官方後台《人口特性（年齡 / 性別 / 家庭收入）》互動分析 -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300">官方後台《人口特性》實證（總計 96 次點擊）</span>
+                        <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">受眾人口特性點擊分布（年齡 / 性別 / 家庭收入）</h3>
+                        <p id="demo-subtitle" class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">男女比例近 1:1 均衡；45–64 歲中高階管理層與企業主點擊踴躍（共 41 次），驗證「CEO 親授決策」訴求奏效</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl self-start sm:self-auto">
+                        <button onclick="setDemoTab('age')" id="demo-btn-age" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-stone-700 text-orange-600 dark:text-orange-400 shadow-2xs transition">
+                            年齡分布
+                        </button>
+                        <button onclick="setDemoTab('gender')" id="demo-btn-gender" class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
+                            性別比例
+                        </button>
+                        <button onclick="setDemoTab('income')" id="demo-btn-income" class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
+                            家庭收入
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 互動長條圖容器 -->
+                <div id="demo-chart-container" class="space-y-3"></div>
+
+                <!-- 人口特性商業洞察摘要 -->
+                <div class="mt-5 p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+                    <strong class="text-orange-600 dark:text-orange-400"><i class="fa-solid fa-lightbulb mr-1"></i>受眾數據洞察：</strong>
+                    <span id="demo-insight-text">在已知年齡受眾中，<strong>45–64 歲佔 41 次點擊（42.7%）</strong>，顯示中年企業主、高階主管在職進修或為子女評估碩士學程的意願極高；同時 <strong>25–44 歲職場中堅族群穩定貢獻 16 次點擊</strong>。</span>
                 </div>
             </div>
         </section>
@@ -1189,7 +1220,41 @@
             { "date": "12/12 (六)", "clicks": 11, "impressions": 136, "cost": 12.40 },
             { "date": "12/13 (日)", "clicks": 29, "impressions": 570, "cost": 49.55 },
             { "date": "12/14 (一)", "clicks": 21, "impressions": 593, "cost": 30.99 }
-        ]
+        ],
+        "demographics": {
+            "age": {
+                "insight": "在已知年齡受眾中，<strong>45–64 歲佔 41 次點擊（42.7%）</strong>，顯示企業中高階主管在職進修或為子女評估碩士學程的意願極高；同時 <strong>25–44 歲職場中堅族群穩定貢獻 16 次點擊（16.7%）</strong>（另有 36.5% 為未登入隱私保護受眾）。",
+                "items": [
+                    { "label": "不明 (隱私保護/未登入)", "clicks": 35, "pct": 36.5, "color": "bg-stone-400" },
+                    { "label": "55 - 64 歲 (企業主/高階進修)", "clicks": 29, "pct": 30.2, "color": "bg-orange-500" },
+                    { "label": "45 - 54 歲 (資深管理層)", "clicks": 12, "pct": 12.5, "color": "bg-amber-500" },
+                    { "label": "35 - 44 歲 (在職儲備主管)", "clicks": 8, "pct": 8.3, "color": "bg-yellow-500" },
+                    { "label": "25 - 34 歲 (職場轉型專員)", "clicks": 8, "pct": 8.3, "color": "bg-orange-400" },
+                    { "label": "18 - 24 歲 (大四應屆畢業生)", "clicks": 3, "pct": 3.1, "color": "bg-violet-500" },
+                    { "label": "65 歲或以上", "clicks": 1, "pct": 1.0, "color": "bg-stone-300" }
+                ]
+            },
+            "gender": {
+                "insight": "在已識別性別的 60 次點擊中，<strong>男性（31 次 / 32.3%）與女性（29 次 / 30.2%）幾乎達到 1:1 黃金平衡</strong>，證明「品牌美學 × AI 策略」雙主軸同時吸引男性與女性進修者。",
+                "items": [
+                    { "label": "不明 (隱私保護/未登入)", "clicks": 36, "pct": 37.5, "color": "bg-stone-400" },
+                    { "label": "男性 (Male)", "clicks": 31, "pct": 32.3, "color": "bg-orange-500" },
+                    { "label": "女性 (Female)", "clicks": 29, "pct": 30.2, "color": "bg-amber-500" }
+                ]
+            },
+            "income": {
+                "insight": "已識別收入階層呈現<strong>「M 型雙峰結構」</strong>：一端為<strong>家庭收入 50% 以下（20 次 / 20.8%）</strong>的應屆生與年輕上班族（重視獎學金與高 CP 值）；另一端為<strong>前 20% 高收入家庭（8 次 / 8.3%）</strong>，具備充足學費與國際雙聯投資能力。",
+                "items": [
+                    { "label": "不明 (跨渠道與行動端隱私保護)", "clicks": 60, "pct": 62.5, "color": "bg-stone-400" },
+                    { "label": "50% 以下 (青年/在職進修主力)", "clicks": 20, "pct": 20.8, "color": "bg-orange-500" },
+                    { "label": "41 - 50% (中產階級)", "clicks": 5, "pct": 5.2, "color": "bg-amber-500" },
+                    { "label": "前百分之十 (Top 10% 高資產)", "clicks": 4, "pct": 4.2, "color": "bg-violet-500" },
+                    { "label": "11 - 20% (中高收入)", "clicks": 4, "pct": 4.2, "color": "bg-yellow-500" },
+                    { "label": "31 - 40%", "clicks": 3, "pct": 3.1, "color": "bg-orange-400" },
+                    { "label": "21 - 30%", "clicks": 0, "pct": 0.0, "color": "bg-stone-300" }
+                ]
+            }
+        }
     }
     </script>
 
@@ -1203,102 +1268,64 @@
         }
 
         let currentPerfMetric = 'clicks';
+        let currentDemoTab = 'age';
         let currentKwGroup = '全部';
         const TAB_ORDER = ['overview', 'performance', 'strategy', 'adcopy'];
         let currentTabIdx = 0;
 
-        /**
-         * 切換全版位廣告預覽渠道 (Search / Display / YouTube / Discover / Gmail)
-         */
-        function setPreviewChannel(channel) {
-            const channels = ['search', 'display', 'youtube', 'discover', 'gmail'];
-            channels.forEach(c => {
-                const btn = document.getElementById(`ch-btn-${c}`);
-                if (!btn) return;
-                if (c === channel) {
-                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-500 text-white shadow-2xs transition';
-                } else {
-                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition';
-                }
-            });
-
-            const searchBox = document.getElementById('preview-box-search');
-            const visualBox = document.getElementById('preview-box-visual');
-            const badge = document.getElementById('visual-channel-badge');
-            const mediaBanner = document.getElementById('visual-media-banner');
-
-            if (channel === 'search') {
-                searchBox.classList.remove('hidden');
-                visualBox.classList.add('hidden');
-            } else {
-                searchBox.classList.add('hidden');
-                visualBox.classList.remove('hidden');
-                const labels = {
-                    display: '圖像多媒體廣告版位（網站橫幅）',
-                    youtube: 'YouTube「首頁」動態消息廣告（5:49 學程影音）',
-                    discover: 'Google 探索 (Discover) 推薦資訊流',
-                    gmail: 'Gmail 促銷內容分頁原生廣告'
-                };
-                if (badge) badge.textContent = labels[channel] || '';
-                if (mediaBanner) {
-                    if (channel === 'youtube') {
-                        mediaBanner.className = 'h-36 sm:h-44 bg-gradient-to-r from-stone-900 via-stone-800 to-orange-950 text-white flex items-center justify-between px-6 relative';
-                        mediaBanner.innerHTML = `
-                            <div>
-                                <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold"><i class="fa-brands fa-youtube mr-1"></i>5:49 學程介紹影片</span>
-                                <div class="font-bold text-base sm:text-lg tracking-wide mt-1.5">GLOBAL MARKETING</div>
-                                <div class="text-[11px] text-amber-300 mt-0.5">UNLOCK GLOBAL MARKETING SECRETS THAT WORK</div>
-                            </div>
-                            <div class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center text-white text-xl border border-white/30">
-                                <i class="fa-solid fa-play ml-0.5"></i>
-                            </div>
-                        `;
-                    } else {
-                        mediaBanner.className = 'h-36 sm:h-44 bg-gradient-to-r from-orange-100 via-amber-50 to-yellow-50 dark:from-stone-800 dark:to-stone-700 flex items-center justify-between px-6 relative';
-                        mediaBanner.innerHTML = `
-                            <div>
-                                <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-bold">FCU GLOBAL MARKETING</span>
-                                <div class="font-bold text-base sm:text-lg text-stone-800 dark:text-white mt-1.5">職場菁英 × 商管策略實戰</div>
-                                <div class="text-xs text-stone-500 dark:text-stone-300 mt-0.5">11 張實戰職場情境圖自動輪播優化</div>
-                            </div>
-                            <div class="w-16 h-16 rounded-2xl bg-white/80 dark:bg-stone-900/60 flex items-center justify-center text-orange-500 text-2xl shadow-xs">
-                                <i class="fa-solid fa-people-group"></i>
-                            </div>
-                        `;
-                    }
-                }
+        // 五大關鍵字策略支柱專屬顏色對照表（高對比色系）
+        const KW_GROUP_STYLES = {
+            '學程與地緣核心': {
+                pillarCard: 'bg-orange-50/90 dark:bg-orange-950/35 border-orange-300 dark:border-orange-700/70',
+                iconBg: 'bg-orange-500 text-white',
+                countText: 'text-orange-600 dark:text-orange-400',
+                filterActive: 'bg-orange-500 text-white shadow-sm ring-2 ring-orange-300 dark:ring-orange-700',
+                filterIdle: 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-300 dark:border-orange-700/60 hover:bg-orange-100',
+                tag: 'bg-orange-100/80 dark:bg-orange-950/60 text-orange-900 dark:text-orange-100 border-orange-300 dark:border-orange-700/70',
+                dot: 'bg-orange-500',
+                numText: 'text-orange-600 dark:text-orange-400'
+            },
+            '修業效率與轉職痛點': {
+                pillarCard: 'bg-amber-50/90 dark:bg-amber-950/35 border-amber-300 dark:border-amber-700/70',
+                iconBg: 'bg-amber-500 text-white',
+                countText: 'text-amber-700 dark:text-amber-400',
+                filterActive: 'bg-amber-500 text-white shadow-sm ring-2 ring-amber-300 dark:ring-amber-700',
+                filterIdle: 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 hover:bg-amber-100',
+                tag: 'bg-amber-100/80 dark:bg-amber-950/60 text-amber-950 dark:text-amber-100 border-amber-300 dark:border-amber-700/70',
+                dot: 'bg-amber-500',
+                numText: 'text-amber-700 dark:text-amber-400'
+            },
+            'AI 與品牌美學趨勢': {
+                pillarCard: 'bg-violet-50/90 dark:bg-violet-950/35 border-violet-300 dark:border-violet-700/70',
+                iconBg: 'bg-violet-500 text-white',
+                countText: 'text-violet-600 dark:text-violet-400',
+                filterActive: 'bg-violet-500 text-white shadow-sm ring-2 ring-violet-300 dark:ring-violet-700',
+                filterIdle: 'bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 border border-violet-300 dark:border-violet-700/60 hover:bg-violet-100',
+                tag: 'bg-violet-100/80 dark:bg-violet-950/60 text-violet-950 dark:text-violet-100 border-violet-300 dark:border-violet-700/70',
+                dot: 'bg-violet-500',
+                numText: 'text-violet-600 dark:text-violet-400'
+            },
+            '高薪職涯與商模決策': {
+                pillarCard: 'bg-emerald-50/90 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-700/70',
+                iconBg: 'bg-emerald-500 text-white',
+                countText: 'text-emerald-700 dark:text-emerald-400',
+                filterActive: 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300 dark:ring-emerald-700',
+                filterIdle: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60 hover:bg-emerald-100',
+                tag: 'bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100 border-emerald-300 dark:border-emerald-700/70',
+                dot: 'bg-emerald-500',
+                numText: 'text-emerald-700 dark:text-emerald-400'
+            },
+            '國際雙聯與英文檢索': {
+                pillarCard: 'bg-sky-50/90 dark:bg-sky-950/35 border-sky-300 dark:border-sky-700/70',
+                iconBg: 'bg-sky-500 text-white',
+                countText: 'text-sky-700 dark:text-sky-400',
+                filterActive: 'bg-sky-500 text-white shadow-sm ring-2 ring-sky-300 dark:ring-sky-700',
+                filterIdle: 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-300 dark:border-sky-700/60 hover:bg-sky-100',
+                tag: 'bg-sky-100/80 dark:bg-sky-950/60 text-sky-950 dark:text-sky-100 border-sky-300 dark:border-sky-700/70',
+                dot: 'bg-sky-500',
+                numText: 'text-sky-700 dark:text-sky-400'
             }
-        }
-
-        function getHalfWidthLength(str) {
-            let len = 0;
-            for (let i = 0; i < str.length; i++) {
-                len += str.charCodeAt(i) > 255 ? 2 : 1;
-            }
-            return len;
-        }
-
-        function applyBestComboToPreview() {
-            document.getElementById('serp-preview-headline').textContent = '畢業即失業？直接拿外商通行證 – 不讀死書，跟 CEO 學品牌';
-            document.getElementById('serp-preview-description').textContent = '進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。拒絕無效拖延！24學分高效修業，亦可銜接英國 Essex 雙聯學位，用最短時間拉高起薪。';
-            const vHead = document.getElementById('visual-preview-headline');
-            const vDesc = document.getElementById('visual-preview-desc');
-            if (vHead) vHead.textContent = '不讀死書，跟 CEO 學品牌';
-            if (vDesc) vDesc.textContent = '進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。';
-        }
-
-        function shuffleAdPreview() {
-            const hList = [...PROJECT_DATA.headlines].sort(() => Math.random() - 0.5).slice(0, 2);
-            const dList = [...PROJECT_DATA.descriptions].sort(() => Math.random() - 0.5).slice(0, 2);
-
-            document.getElementById('serp-preview-headline').textContent = hList.map(h => h.text).join(' – ');
-            document.getElementById('serp-preview-description').textContent = dList.map(d => d.text).join(' ');
-
-            const vHead = document.getElementById('visual-preview-headline');
-            const vDesc = document.getElementById('visual-preview-desc');
-            if (vHead) vHead.textContent = hList[0].text;
-            if (vDesc) vDesc.textContent = dList[0].text;
-        }
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             initTheme();
@@ -1310,14 +1337,16 @@
             renderLongHeadlines();
             renderDescriptions();
             renderPerfChart();
+            renderDemoChart();
 
             window.addEventListener('resize', () => {
-                if (!document.getElementById('section-performance').classList.contains('hidden')) {
+                if (TAB_ORDER[currentTabIdx] === 'performance') {
                     renderPerfChart();
                 }
             });
 
             document.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
                 if (e.key === 'ArrowRight') stepTab(1);
                 if (e.key === 'ArrowLeft') stepTab(-1);
             });
@@ -1325,7 +1354,7 @@
 
         function initTheme() {
             const saved = localStorage.getItem('fcu_ads_theme');
-            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if (saved === 'dark') {
                 document.documentElement.classList.add('dark');
             }
         }
@@ -1336,145 +1365,208 @@
             renderPerfChart();
         }
 
-        function stepTab(dir) {
-            const nextIdx = (currentTabIdx + dir + TAB_ORDER.length) % TAB_ORDER.length;
-            switchTab(TAB_ORDER[nextIdx]);
-        }
-
-        function switchTab(tabName) {
-            currentTabIdx = Math.max(0, TAB_ORDER.indexOf(tabName));
-            const counterEl = document.getElementById('slide-counter');
-            if (counterEl) counterEl.textContent = `${currentTabIdx + 1} / ${TAB_ORDER.length}`;
-
-            TAB_ORDER.forEach(t => {
-                const sec = document.getElementById(`section-${t}`);
-                const btn = document.getElementById(`tab-${t}`);
-                if (!sec || !btn) return;
-                
-                if (t === tabName) {
-                    sec.classList.remove('hidden');
-                    btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-stone-800 text-orange-600 dark:text-orange-400 shadow-xs ring-1 ring-orange-200 dark:ring-stone-700 whitespace-nowrap transition';
-                } else {
-                    sec.classList.add('hidden');
-                    btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-stone-800/60 whitespace-nowrap transition';
-                }
-            });
-
-            if (tabName === 'performance') {
-                setTimeout(renderPerfChart, 50);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
         function togglePresentationMode() {
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(() => {});
             } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                }
+                document.exitFullscreen().catch(() => {});
             }
+        }
+
+        function switchTab(tabId) {
+            const idx = TAB_ORDER.indexOf(tabId);
+            if (idx === -1) return;
+            currentTabIdx = idx;
+
+            TAB_ORDER.forEach(id => {
+                const section = document.getElementById(`section-${id}`);
+                const btn = document.getElementById(`tab-${id}`);
+                if (section) section.classList.toggle('hidden', id !== tabId);
+                if (btn) {
+                    if (id === tabId) {
+                        btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-stone-800 text-orange-600 dark:text-orange-400 shadow-sm ring-1 ring-orange-200 dark:ring-stone-700 whitespace-nowrap transition';
+                    } else {
+                        btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-stone-800/60 whitespace-nowrap transition';
+                    }
+                }
+            });
+
+            const counter = document.getElementById('slide-counter');
+            if (counter) counter.textContent = `${idx + 1} / ${TAB_ORDER.length}`;
+
+            if (tabId === 'performance') {
+                setTimeout(() => {
+                    renderPerfChart();
+                    renderDemoChart();
+                }, 40);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function stepTab(delta) {
+            const nextIdx = (currentTabIdx + delta + TAB_ORDER.length) % TAB_ORDER.length;
+            switchTab(TAB_ORDER[nextIdx]);
+        }
+
+        function getHalfWidthLength(str) {
+            let len = 0;
+            for (let i = 0; i < str.length; i++) {
+                len += str.charCodeAt(i) > 255 ? 2 : 1;
+            }
+            return len;
+        }
+
+        function setDemoTab(tab) {
+            currentDemoTab = tab;
+            ['age', 'gender', 'income'].forEach(t => {
+                const btn = document.getElementById(`demo-btn-${t}`);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-stone-700 text-orange-600 dark:text-orange-400 shadow-2xs transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 transition';
+                }
+            });
+            renderDemoChart();
+        }
+
+        function renderDemoChart() {
+            const container = document.getElementById('demo-chart-container');
+            const insightEl = document.getElementById('demo-insight-text');
+            if (!container || !PROJECT_DATA.demographics) return;
+
+            const group = PROJECT_DATA.demographics[currentDemoTab];
+            if (!group) return;
+
+            if (insightEl) insightEl.innerHTML = group.insight;
+
+            container.innerHTML = group.items.map(item => `
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-semibold text-stone-800 dark:text-stone-200">${item.label}</span>
+                        <span class="font-bold text-stone-700 dark:text-stone-300 tabular-nums">${item.clicks} 次點擊 (${item.pct.toFixed(1)}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+                        <div class="h-full ${item.color} rounded-full transition-all duration-500" style="width: ${Math.max(item.pct, item.clicks > 0 ? 2 : 0)}%"></div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function renderAudiences() {
             const grid = document.getElementById('audience-cards-grid');
             if (!grid || !PROJECT_DATA.audiences) return;
-            grid.innerHTML = PROJECT_DATA.audiences.map(aud => `
-                <div class="hover-card p-5 rounded-2xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${aud.color}">
-                                <i class="fa-solid ${aud.icon} mr-1"></i>${aud.tag}
-                            </span>
-                        </div>
-                        <h3 class="font-bold text-sm sm:text-base text-stone-900 dark:text-white mb-2">${aud.title}</h3>
-                        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${aud.origin}</p>
+            grid.innerHTML = PROJECT_DATA.audiences.map(a => `
+                <div class="hover-card p-5 rounded-2xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-700/70 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold ${a.color}">
+                            <i class="fa-solid ${a.icon}"></i> ${a.tag}
+                        </span>
                     </div>
+                    <h4 class="font-bold text-sm sm:text-base text-stone-900 dark:text-white">${a.title}</h4>
+                    <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">${a.origin}</p>
                 </div>
             `).join('');
         }
 
         function renderKeywordPillars() {
             const container = document.getElementById('kw-pillar-cards');
-            if (!container) return;
-            container.innerHTML = PROJECT_DATA.keywordPillars.map(p => `
-                <div class="hover-card p-4 rounded-xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400 flex items-center justify-center text-xs">
+            if (!container || !PROJECT_DATA.keywordPillars) return;
+            container.innerHTML = PROJECT_DATA.keywordPillars.map(p => {
+                const st = KW_GROUP_STYLES[p.group] || KW_GROUP_STYLES['學程與地緣核心'];
+                return `
+                    <div onclick="filterKeywordsByGroup('${p.group}')" class="cursor-pointer hover-card p-4 rounded-2xl ${st.pillarCard} border space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl ${st.iconBg} flex items-center justify-center text-xs shadow-2xs">
                                 <i class="fa-solid ${p.icon}"></i>
                             </span>
-                            <span class="text-[11px] font-semibold text-stone-400">${p.count} 組字詞</span>
+                            <span class="text-xs font-extrabold ${st.countText} tabular-nums">${p.count} 組</span>
                         </div>
-                        <h3 class="font-bold text-xs sm:text-sm text-stone-900 dark:text-white mb-1.5">${p.group}</h3>
-                        <p class="text-[11px] sm:text-xs text-stone-600 dark:text-stone-300 leading-relaxed">${p.reason}</p>
+                        <h4 class="font-bold text-xs sm:text-sm text-stone-900 dark:text-white">${p.group}</h4>
+                        <p class="text-[11px] text-stone-600 dark:text-stone-300 leading-relaxed">${p.reason}</p>
                     </div>
-                </div>
-            `).join('');
-        }
-
-        function renderKeywordFilters() {
-            const groups = ['全部', ...PROJECT_DATA.keywordPillars.map(p => p.group)];
-            const container = document.getElementById('kw-filter-buttons');
-            if (!container) return;
-            container.innerHTML = groups.map(g => {
-                const active = currentKwGroup === g;
-                const cls = active
-                    ? 'bg-orange-500 text-white font-semibold shadow-xs'
-                    : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200';
-                return `<button onclick="filterKeywords('${g}')" class="px-2.5 py-1 rounded-lg text-xs transition ${cls}">${g}</button>`;
+                `;
             }).join('');
         }
 
-        function filterKeywords(group) {
+        function renderKeywordFilters() {
+            const container = document.getElementById('kw-filter-buttons');
+            if (!container || !PROJECT_DATA.keywordPillars) return;
+
+            const allActive = currentKwGroup === '全部';
+            const allBtn = `
+                <button onclick="filterKeywordsByGroup('全部')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${allActive ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900 shadow-sm' : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300 hover:bg-stone-200'}">
+                    全部關鍵字 (50)
+                </button>
+            `;
+
+            const groupBtns = PROJECT_DATA.keywordPillars.map(p => {
+                const st = KW_GROUP_STYLES[p.group] || KW_GROUP_STYLES['學程與地緣核心'];
+                const isActive = currentKwGroup === p.group;
+                return `
+                    <button onclick="filterKeywordsByGroup('${p.group}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${isActive ? st.filterActive : st.filterIdle}">
+                        <span class="inline-block w-2 h-2 rounded-full ${isActive ? 'bg-white' : st.dot} mr-1.5"></span>${p.group} (${p.count})
+                    </button>
+                `;
+            }).join('');
+
+            container.innerHTML = allBtn + groupBtns;
+        }
+
+        function filterKeywordsByGroup(group) {
             currentKwGroup = group;
             renderKeywordFilters();
             renderKeywordsList();
         }
 
+        /**
+         * 渲染 50 組關鍵字標籤牆 (分頁 3 - 依五大分類顯示專屬顏色與分類徽章)
+         */
         function renderKeywordsList() {
             const container = document.getElementById('keyword-tags-container');
             const countEl = document.getElementById('kw-visible-count');
-            if (!container) return;
+            if (!container || !PROJECT_DATA.keywords) return;
 
-            const filtered = PROJECT_DATA.keywords.filter(k => currentKwGroup === '全部' || k.group === currentKwGroup);
+            const filtered = currentKwGroup === '全部'
+                ? PROJECT_DATA.keywords
+                : PROJECT_DATA.keywords.filter(k => k.group === currentKwGroup);
+
             if (countEl) countEl.textContent = filtered.length;
 
-            const badgeColors = {
-                '學程與地緣核心': 'bg-orange-50 text-orange-700 border-orange-200/80 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
-                '修業效率與轉職痛點': 'bg-yellow-50 text-yellow-800 border-yellow-200/80 dark:bg-yellow-950/50 dark:text-yellow-300 dark:border-yellow-800/60',
-                'AI 與品牌美學趨勢': 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60',
-                '高薪職涯與商模決策': 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
-                '國際雙聯與英文檢索': 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60'
-            };
-
-            container.innerHTML = filtered.map(kw => {
-                const colorCls = badgeColors[kw.group] || 'bg-white text-stone-700 border-stone-200';
+            container.innerHTML = filtered.map((k, idx) => {
+                const st = KW_GROUP_STYLES[k.group] || KW_GROUP_STYLES['學程與地緣核心'];
+                const shortGroup = k.group.slice(0, 4);
                 return `
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border ${colorCls} shadow-2xs">
-                        <span>${kw.term}</span>
+                    <span title="分類：${k.group}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold ${st.tag} border shadow-2xs transition hover:scale-[1.03]">
+                        <span class="w-2.5 h-2.5 rounded-full ${st.dot} shrink-0"></span>
+                        <span class="text-[10px] font-bold ${st.numText} tabular-nums">#${idx + 1}</span>
+                        <span>${k.term}</span>
+                        <span class="ml-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-white/80 dark:bg-stone-900/70 ${st.numText}">${shortGroup}</span>
                     </span>
                 `;
             }).join('');
         }
 
+        /**
+         * 渲染 15 則短標題卡片 (分頁 4)
+         */
         function renderHeadlines() {
             const grid = document.getElementById('headlines-grid');
-            if (!grid) return;
+            if (!grid || !PROJECT_DATA.headlines) return;
             grid.innerHTML = PROJECT_DATA.headlines.map((h, idx) => {
                 const charLen = getHalfWidthLength(h.text);
                 const isValid = charLen <= 30;
                 const bestBadge = h.best ? `<span class="px-1.5 py-0.5 rounded bg-orange-500 text-white text-[10px] font-bold ml-1.5">🏆 表現最佳</span>` : '';
                 return `
-                    <div class="hover-card p-4 rounded-xl ${h.best ? 'bg-orange-50/70 dark:bg-orange-950/25 border-orange-300/80 dark:border-orange-700/60' : 'bg-stone-50/80 dark:bg-stone-800/50 border-stone-200/70 dark:border-stone-700/60'} border flex flex-col justify-between gap-2.5">
+                    <div class="hover-card p-4 rounded-xl ${h.best ? 'bg-orange-50/80 dark:bg-orange-950/30 border-orange-300/80 dark:border-orange-700/60' : 'bg-stone-50/80 dark:bg-stone-800/50 border-stone-200/70 dark:border-stone-700/60'} border flex flex-col justify-between gap-2.5">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <span class="text-[11px] font-bold text-orange-600 dark:text-orange-400">標題 #${String(idx + 1).padStart(2, '0')}${bestBadge}</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums ${isValid ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'}">
+                                <span class="text-xs font-bold text-orange-600 dark:text-orange-400">標題 #${String(idx + 1).padStart(2, '0')}${bestBadge}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums ${isValid ? 'bg-orange-100/80 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300' : 'bg-rose-100 text-rose-800'}">
                                     ${charLen} / 30 半形字
                                 </span>
                             </div>
-                            <div class="font-bold text-sm sm:text-base text-stone-900 dark:text-white">${h.text}</div>
+                            <h4 class="font-bold text-sm text-stone-900 dark:text-white">${h.text}</h4>
                         </div>
                         <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-stone-200/60 dark:border-stone-700/60">
                             ${h.reason}
@@ -1491,17 +1583,17 @@
                 const charLen = getHalfWidthLength(lh.text);
                 const bestBadge = lh.best ? `<span class="px-1.5 py-0.5 rounded bg-orange-500 text-white text-[10px] font-bold ml-1.5">🏆 表現最佳</span>` : '';
                 return `
-                    <div class="hover-card p-4 rounded-xl bg-orange-50/50 dark:bg-orange-950/20 border border-orange-200/60 dark:border-orange-800/40 flex flex-col justify-between gap-2">
+                    <div class="hover-card p-5 rounded-xl ${lh.best ? 'bg-orange-50/70 dark:bg-orange-950/25 border-orange-300/80 dark:border-orange-700/60' : 'bg-stone-50/80 dark:bg-stone-800/50 border-stone-200/70 dark:border-stone-700/60'} border flex flex-col justify-between gap-2.5">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-1.5">
                                 <span class="text-xs font-bold text-orange-600 dark:text-orange-400">長標題 #0${idx + 1}${bestBadge}</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums bg-orange-100/80 text-orange-700 dark:bg-orange-950 dark:text-orange-300">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                                     ${charLen} / 90 半形字
                                 </span>
                             </div>
-                            <p class="font-semibold text-sm text-stone-900 dark:text-white leading-relaxed">${lh.text}</p>
+                            <h4 class="font-bold text-sm text-stone-900 dark:text-white leading-relaxed">${lh.text}</h4>
                         </div>
-                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-orange-200/50 dark:border-orange-800/40">
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-stone-200/60 dark:border-stone-700/60">
                             ${lh.reason}
                         </p>
                     </div>
@@ -1511,7 +1603,7 @@
 
         function renderDescriptions() {
             const grid = document.getElementById('descriptions-grid');
-            if (!grid) return;
+            if (!grid || !PROJECT_DATA.descriptions) return;
             grid.innerHTML = PROJECT_DATA.descriptions.map((d, idx) => {
                 const charLen = getHalfWidthLength(d.text);
                 const isValid = charLen <= 90;
@@ -1533,6 +1625,73 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        function setPreviewChannel(channel) {
+            const channels = ['search', 'display', 'youtube', 'discover', 'gmail'];
+            channels.forEach(c => {
+                const btn = document.getElementById(`ch-btn-${c}`);
+                if (!btn) return;
+                if (c === channel) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-500 text-white shadow-2xs transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition';
+                }
+            });
+
+            const searchBox = document.getElementById('preview-box-search');
+            const visualBox = document.getElementById('preview-box-visual');
+            const badge = document.getElementById('visual-channel-badge');
+
+            if (channel === 'search') {
+                if (searchBox) searchBox.classList.remove('hidden');
+                if (visualBox) visualBox.classList.add('hidden');
+            } else {
+                if (searchBox) searchBox.classList.add('hidden');
+                if (visualBox) visualBox.classList.remove('hidden');
+                const labels = {
+                    display: '圖像多媒體廣告版位 (GDN)',
+                    youtube: 'YouTube 首頁動態消息版位',
+                    discover: 'Google 探索 (Discover) 推薦版位',
+                    gmail: 'Gmail 促銷內容互動廣告版位'
+                };
+                if (badge) badge.textContent = labels[channel] || '跨渠道視覺廣告版位';
+            }
+        }
+
+        function shuffleAdPreview() {
+            if (!PROJECT_DATA.headlines || !PROJECT_DATA.descriptions) return;
+            const h1 = PROJECT_DATA.headlines[Math.floor(Math.random() * PROJECT_DATA.headlines.length)].text;
+            let h2 = PROJECT_DATA.headlines[Math.floor(Math.random() * PROJECT_DATA.headlines.length)].text;
+            if (h2 === h1) h2 = PROJECT_DATA.headlines[0].text;
+            const d1 = PROJECT_DATA.descriptions[Math.floor(Math.random() * PROJECT_DATA.descriptions.length)].text;
+            const d2 = PROJECT_DATA.descriptions[(Math.floor(Math.random() * PROJECT_DATA.descriptions.length) + 1) % PROJECT_DATA.descriptions.length].text;
+
+            const serpH = document.getElementById('serp-preview-headline');
+            const serpD = document.getElementById('serp-preview-description');
+            const visH = document.getElementById('visual-preview-headline');
+            const visD = document.getElementById('visual-preview-desc');
+
+            if (serpH) serpH.textContent = `${h1} – ${h2}`;
+            if (serpD) serpD.textContent = `${d1} ${d2}`;
+            if (visH) visH.textContent = h1;
+            if (visD) visD.textContent = d1;
+        }
+
+        function applyBestComboToPreview() {
+            setPreviewChannel('search');
+            const serpH = document.getElementById('serp-preview-headline');
+            const serpD = document.getElementById('serp-preview-description');
+            const visH = document.getElementById('visual-preview-headline');
+            const visD = document.getElementById('visual-preview-desc');
+
+            if (serpH) serpH.textContent = '畢業即失業？直接拿外商通行證 – 不讀死書，跟 CEO 學品牌';
+            if (serpD) serpD.textContent = '進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。拒絕無效拖延！24學分高效修業，亦可銜接英國 Essex 雙聯學位，用最短時間拉高起薪。';
+            if (visH) visH.textContent = '不讀死書，跟 CEO 學品牌';
+            if (visD) visD.textContent = '進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。';
+
+            const box = document.getElementById('preview-box-search');
+            if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function setPerfMetric(metric) {
